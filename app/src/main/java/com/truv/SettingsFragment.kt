@@ -5,10 +5,12 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.MaterialTheme
 import androidx.compose.runtime.collectAsState
@@ -61,6 +63,16 @@ fun SettingsPage(
     val scrollState = rememberScrollState(0)
     Column(Modifier.padding(horizontal = 20.dp).verticalScroll(scrollState)) {
         Title("Settings")
+        Text(
+            text = "Demo only. A real app must never contain Truv API keys or ask users for them: keep the keys on your backend.",
+            fontSize = 14.sp,
+            color = Color(0xFF663C00),
+            modifier = Modifier
+                .padding(bottom = 8.dp)
+                .fillMaxWidth()
+                .background(Color(0xFFFFF4E5), RoundedCornerShape(8.dp))
+                .padding(12.dp)
+        )
         Dropdown(
             value = state.value.server,
             onChange = { viewModel.changeServer(it) },

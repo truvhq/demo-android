@@ -38,6 +38,9 @@ data class CreateUserResponse(
     }
 }
 
+// WARNING: demo only. Never put Truv API keys (client ID, access secret) in a mobile app
+// or ask users to enter them: anyone can extract them from the app and use your account.
+// Keep the keys on your backend: it creates users and bridge tokens, the app only gets a bridge token.
 class TruvApiClient(
     private val baseUrl: String,
     private val clientId: String,
