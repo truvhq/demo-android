@@ -3,7 +3,7 @@ plugins {
     id 'kotlin-android'
 }
 
-def truvSdkVersion = '1.16.1-rc.2'
+def truvSdkVersion = '1.16.1'
 
 android {
     signingConfigs {
